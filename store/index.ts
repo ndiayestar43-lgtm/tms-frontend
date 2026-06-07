@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { User, Member } from '../types';
+import { User, Member } from '@/types';
 
 // ========================
 // AUTH STORE

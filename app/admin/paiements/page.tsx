@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { useAdmin } from '../../hooks';
-import { Payment } from '../../types';
+import { useAdmin } from '@/hooks';
+import { Payment } from '@/types';
 
 const METHOD: Record<string,string> = { wave:'Wave',orange_money:'Orange Money',free_money:'Free Money',expresso:'Expresso',visa:'Visa',mastercard:'Mastercard' };
 const STATUS_CFG: Record<string,{label:string;badge:string;dot:string}> = {
@@ -36,7 +36,7 @@ export default function AdminPaiementsPage() {
     <div className="max-w-6xl mx-auto space-y-5 animate-fade-up">
       <div className="flex items-center justify-between">
         <div>
-          <h1 style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>Paiements</h1>
+          <h1 style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>Paiements</h1>
           <p style={{ color:'var(--light-muted)',fontSize:'14px',marginTop:'4px' }}>{total} transaction(s) au total</p>
         </div>
         <button className="btn-outline text-sm py-2">
@@ -54,7 +54,7 @@ export default function AdminPaiementsPage() {
         ].map(({ label, val, sub })=>(
           <div key={label} className="stat-card">
             <div style={{ fontSize:'12px',color:'var(--light-muted)',fontWeight:500,marginBottom:'6px' }}>{label}</div>
-            <div style={{ fontFamily:'var(--font-display)',fontSize:'1.35rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>{val}</div>
+            <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.35rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>{val}</div>
             <div style={{ fontSize:'11px',color:'var(--light-muted)',marginTop:'3px' }}>{sub}</div>
           </div>
         ))}
@@ -79,7 +79,7 @@ export default function AdminPaiementsPage() {
         ) : payments.length===0 ? (
           <div className="p-16 flex flex-col items-center gap-3">
             <span style={{ fontSize:'48px' }} aria-hidden="true">💳</span>
-            <div style={{ fontFamily:'var(--font-display)',fontWeight:600,color:'var(--light-text)' }}>Aucune transaction</div>
+            <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontWeight:600,color:'var(--light-text)' }}>Aucune transaction</div>
             <p style={{ color:'var(--light-muted)',fontSize:'14px' }}>Modifiez vos filtres ou attendez les premiers paiements</p>
           </div>
         ) : (
@@ -108,10 +108,10 @@ export default function AdminPaiementsPage() {
                         <div style={{ fontWeight:600,fontSize:'13px',color:'var(--light-text)' }}>{u?.name||'—'}</div>
                         <div style={{ fontSize:'11px',color:'var(--light-muted)',marginTop:'1px' }}>{u?.email}</div>
                       </td>
-                      <td><span style={{ fontFamily:'var(--font-mono)',fontSize:'11px',color:'var(--light-muted)' }}>{(m as {memberNumber?:string})?.memberNumber||'—'}</span></td>
-                      <td><span style={{ fontFamily:'var(--font-mono)',fontSize:'11px',color:'var(--light-muted)' }}>{p.paydunyaTransactionId?.slice(0,12)||p._id.slice(-8).toUpperCase()}</span></td>
+                      <td><span style={{ fontFamily:'monospace',fontSize:'11px',color:'var(--light-muted)' }}>{(m as {memberNumber?:string})?.memberNumber||'—'}</span></td>
+                      <td><span style={{ fontFamily:'monospace',fontSize:'11px',color:'var(--light-muted)' }}>{p.paydunyaTransactionId?.slice(0,12)||p._id.slice(-8).toUpperCase()}</span></td>
                       <td style={{ fontSize:'13px' }}>{METHOD[p.method||'']||'—'}</td>
-                      <td><span style={{ fontWeight:700,fontFamily:'var(--font-display)',color:'var(--light-text)' }}>{p.amount.toLocaleString('fr-FR')} FCFA</span></td>
+                      <td><span style={{ fontWeight:700,fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--light-text)' }}>{p.amount.toLocaleString('fr-FR')} FCFA</span></td>
                       <td>
                         <span className={cfg.badge}>
                           <span style={{ width:'6px',height:'6px',borderRadius:'50%',background:cfg.dot,display:'inline-block' }}/>

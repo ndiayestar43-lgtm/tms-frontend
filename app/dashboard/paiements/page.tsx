@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { useMember } from '../../../hooks';
-import { Payment, Pagination } from '../../../types';
+import { useMember } from '@/hooks';
+import { Payment, Pagination } from '@/types';
 
 const METHOD: Record<string,string> = { wave:'Wave Sénégal',orange_money:'Orange Money',free_money:'Free Money',expresso:'Expresso',visa:'Visa',mastercard:'Mastercard' };
 const STATUS_CFG: Record<string,{label:string;badge:string;dot:string}> = {
@@ -32,7 +32,7 @@ export default function PaiementsPage() {
     <div className="max-w-4xl mx-auto space-y-6 animate-fade-up">
       <div className="flex items-center justify-between">
         <div>
-          <h1 style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>Mes paiements</h1>
+          <h1 style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>Mes paiements</h1>
           <p style={{ color:'var(--light-muted)',fontSize:'14px',marginTop:'4px' }}>Historique de vos cotisations</p>
         </div>
         <button onClick={initiatePayment} disabled={loading} className="btn-primary text-sm">
@@ -52,7 +52,7 @@ export default function PaiementsPage() {
         ].map(({ label, val, sub })=>(
           <div key={label} className="stat-card">
             <div style={{ fontSize:'12px',color:'var(--light-muted)',fontWeight:500,marginBottom:'6px' }}>{label}</div>
-            <div style={{ fontFamily:'var(--font-display)',fontSize:'1.35rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>{val}</div>
+            <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.35rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>{val}</div>
             <div style={{ fontSize:'11px',color:'var(--light-muted)',marginTop:'3px' }}>{sub}</div>
           </div>
         ))}
@@ -61,7 +61,7 @@ export default function PaiementsPage() {
       {/* Table */}
       <div className="card overflow-hidden">
         <div className="px-5 py-4" style={{ borderBottom:'1px solid var(--light-border)' }}>
-          <h2 style={{ fontFamily:'var(--font-display)',fontWeight:700,fontSize:'15px',color:'var(--light-text)' }}>Historique des transactions</h2>
+          <h2 style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontWeight:700,fontSize:'15px',color:'var(--light-text)' }}>Historique des transactions</h2>
         </div>
 
         {!fetched ? (
@@ -69,7 +69,7 @@ export default function PaiementsPage() {
         ) : payments.length===0 ? (
           <div className="p-16 flex flex-col items-center gap-3">
             <span style={{ fontSize:'48px' }} aria-hidden="true">💳</span>
-            <div style={{ fontFamily:'var(--font-display)',fontWeight:600,color:'var(--light-text)' }}>Aucun paiement</div>
+            <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontWeight:600,color:'var(--light-text)' }}>Aucun paiement</div>
             <p style={{ color:'var(--light-muted)',fontSize:'14px',textAlign:'center',maxWidth:'280px' }}>Effectuez votre première cotisation pour commencer</p>
             <button onClick={initiatePayment} className="btn-primary mt-2 text-sm">Payer maintenant</button>
           </div>
@@ -92,13 +92,13 @@ export default function PaiementsPage() {
                     <tr key={p._id}>
                       <td style={{ color:'var(--light-muted)',fontSize:'12px' }}>{fmt(p.paidAt||p.createdAt)}</td>
                       <td>
-                        <span style={{ fontFamily:'var(--font-mono)',fontSize:'11px',color:'var(--light-muted)' }}>
+                        <span style={{ fontFamily:'monospace',fontSize:'11px',color:'var(--light-muted)' }}>
                           {p.paydunyaTransactionId?.slice(0,12)||p._id.slice(-8).toUpperCase()}
                         </span>
                       </td>
                       <td style={{ fontSize:'13px' }}>{METHOD[p.method||'']||p.method||'—'}</td>
                       <td>
-                        <span style={{ fontWeight:700,color:'var(--light-text)',fontFamily:'var(--font-display)' }}>
+                        <span style={{ fontWeight:700,color:'var(--light-text)',fontFamily:'var(--font-sora),system-ui,sans-serif' }}>
                           {p.amount.toLocaleString('fr-FR')} FCFA
                         </span>
                       </td>
@@ -128,7 +128,7 @@ export default function PaiementsPage() {
       {/* Prochaine échéance */}
       <div className="rounded-2xl p-5 flex items-center justify-between gap-4" style={{ background:'linear-gradient(135deg,#EFF6FF,#F0FDF4)',border:'1px solid #BFDBFE' }}>
         <div>
-          <div style={{ fontFamily:'var(--font-display)',fontWeight:700,fontSize:'14px',color:'var(--light-text)',marginBottom:'4px' }}>Prochaine cotisation</div>
+          <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontWeight:700,fontSize:'14px',color:'var(--light-text)',marginBottom:'4px' }}>Prochaine cotisation</div>
           <div style={{ color:'var(--light-muted)',fontSize:'13px' }}>2 000 FCFA · Wave, Orange Money, Free Money, Visa...</div>
         </div>
         <button onClick={initiatePayment} disabled={loading} className="btn-primary text-sm flex-shrink-0">

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useAuth } from '../../../hooks';
+import { useAuth } from '@/hooks';
 
 const schema = z.object({
   email: z.string().email('Email invalide').toLowerCase().trim(),
@@ -41,16 +41,16 @@ export default function LoginPage() {
           {/* Logo */}
           <div className="flex items-center gap-3 mb-12">
             <div className="w-10 h-10 rounded-xl tms-gradient flex items-center justify-center text-white font-bold shadow-xl"
-              style={{ fontFamily: 'var(--font-display)' }}>TMS</div>
+              style={{ fontFamily: 'var(--font-sora)' }}>TMS</div>
             <div>
-              <div className="font-semibold" style={{ fontFamily: 'var(--font-display)', color: 'var(--ink)', fontSize: '15px' }}>TMS Connect</div>
+              <div className="font-semibold" style={{ fontFamily: 'var(--font-sora)', color: 'var(--ink)', fontSize: '15px' }}>TMS Connect</div>
               <div style={{ color: 'var(--ink-faint)', fontSize: '11px' }}>membre.tms.sn</div>
             </div>
           </div>
 
           {/* Titre éditorial (cursor : negative letter-spacing) */}
           <h1 className="mb-4" style={{
-            fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem,3vw,2.5rem)',
+            fontFamily: 'var(--font-sora)', fontSize: 'clamp(1.75rem,3vw,2.5rem)',
             fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.1, color: 'var(--ink)'
           }}>
             Bon retour parmi nous
@@ -92,9 +92,9 @@ export default function LoginPage() {
           {/* Logo mobile */}
           <div className="lg:hidden flex items-center gap-3 mb-10">
             <div className="w-9 h-9 rounded-xl tms-gradient flex items-center justify-center text-white font-bold text-sm shadow-lg"
-              style={{ fontFamily: 'var(--font-display)' }}>TMS</div>
+              style={{ fontFamily: 'var(--font-sora)' }}>TMS</div>
             <div>
-              <div className="font-semibold" style={{ fontFamily: 'var(--font-display)', color: 'var(--ink)', fontSize: '14px' }}>TMS Connect</div>
+              <div className="font-semibold" style={{ fontFamily: 'var(--font-sora)', color: 'var(--ink)', fontSize: '14px' }}>TMS Connect</div>
               <div style={{ color: 'var(--ink-faint)', fontSize: '11px' }}>Touba Mbacké Santé</div>
             </div>
           </div>
@@ -107,7 +107,7 @@ export default function LoginPage() {
           }}>
             <div className="mb-8">
               <h2 className="mb-1.5" style={{
-                fontFamily: 'var(--font-display)', fontSize: '1.75rem',
+                fontFamily: 'var(--font-sora)', fontSize: '1.75rem',
                 fontWeight: 700, letterSpacing: '-0.025em', color: 'var(--light-text)'
               }}>Connexion</h2>
               <p style={{ color: 'var(--light-muted)', fontSize: '14px' }}>

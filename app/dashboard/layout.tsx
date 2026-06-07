@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useAuthStore, useUIStore } from '../../store';
-import { useAuth } from '../../hooks';
+import { useAuthStore, useUIStore } from '@/store';
+import { useAuth } from '@/hooks';
 
 const NAV = [
   { href:'/dashboard',icon:'⊞',label:'Tableau de bord' },
@@ -50,9 +50,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="flex items-center justify-between px-5 pt-6 pb-5" style={{ borderBottom:'1px solid var(--hairline)' }}>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-xl tms-gradient flex items-center justify-center text-white font-bold text-xs shadow-lg"
-              style={{ fontFamily:'var(--font-display)' }} aria-hidden="true">TMS</div>
+              style={{ fontFamily:'var(--font-sora),system-ui,sans-serif' }} aria-hidden="true">TMS</div>
             <div>
-              <div style={{ fontFamily:'var(--font-display)', color:'var(--ink)', fontSize:'14px', fontWeight:600 }}>TMS Connect</div>
+              <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif', color:'var(--ink)', fontSize:'14px', fontWeight:600 }}>TMS Connect</div>
               <div style={{ color:'var(--ink-faint)', fontSize:'10px' }}>membre.tms.sn</div>
             </div>
           </div>
@@ -66,7 +66,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl" style={{ background:'rgba(255,255,255,0.04)' }}>
             <div className="w-9 h-9 rounded-full tms-gradient flex items-center justify-center text-white text-sm font-bold flex-shrink-0">{initials}</div>
             <div className="min-w-0">
-              <div className="truncate text-sm font-medium" style={{ fontFamily:'var(--font-display)', color:'var(--ink)' }}>{user.name}</div>
+              <div className="truncate text-sm font-medium" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif', color:'var(--ink)' }}>{user.name}</div>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <div className="w-1.5 h-1.5 rounded-full" style={{ background: statusDot[member?.status||'pending'] }}/>
                 <span style={{ color:'var(--ink-faint)', fontSize:'11px' }}>{statusLabel[member?.status||'pending']}</span>
@@ -76,7 +76,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {member?.memberNumber && (
             <div className="mt-2 px-3 py-2 rounded-lg" style={{ background:'rgba(255,255,255,0.03)' }}>
               <div style={{ color:'var(--ink-faint)', fontSize:'10px', marginBottom:'2px' }}>Numéro membre</div>
-              <div style={{ color:'rgba(255,255,255,0.65)', fontSize:'11px', fontFamily:'var(--font-mono)', fontWeight:500 }}>{member.memberNumber}</div>
+              <div style={{ color:'rgba(255,255,255,0.65)', fontSize:'11px', fontFamily:'monospace', fontWeight:500 }}>{member.memberNumber}</div>
             </div>
           )}
         </div>

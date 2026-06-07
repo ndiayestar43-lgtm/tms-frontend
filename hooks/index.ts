@@ -2,9 +2,9 @@
 
 import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import api from '../lib/axios';
-import { useAuthStore } from '../store';
-import { ApiResponse, AuthData, Member, AdminStats, Payment, User } from '../types';
+import api from '@/lib/axios';
+import { useAuthStore } from '@/store';
+import { ApiResponse, AuthData, Member, AdminStats, Payment, User } from '@/types';
 import { AxiosError } from 'axios';
 
 // ========================

@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useAuthStore, useUIStore } from '../../store';
-import { useAuth } from '../../hooks';
+import { useAuthStore, useUIStore } from '@/store';
+import { useAuth } from '@/hooks';
 
 const NAV = [
   { href:'/admin',icon:'⊞',label:'Tableau de bord' },
@@ -44,9 +44,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="flex items-center justify-between px-5 pt-6 pb-5" style={{ borderBottom:'1px solid var(--hairline)' }}>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-xl tms-gradient flex items-center justify-center text-white font-bold text-xs shadow-lg"
-              style={{ fontFamily:'var(--font-display)' }} aria-hidden="true">TMS</div>
+              style={{ fontFamily:'var(--font-sora),system-ui,sans-serif' }} aria-hidden="true">TMS</div>
             <div>
-              <div style={{ fontFamily:'var(--font-display)',color:'var(--ink)',fontSize:'14px',fontWeight:600 }}>Administration</div>
+              <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--ink)',fontSize:'14px',fontWeight:600 }}>Administration</div>
               <div style={{ color:'var(--ink-faint)',fontSize:'10px' }}>TMS Connect</div>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl" style={{ background:'rgba(255,255,255,0.04)' }}>
             <div className="w-9 h-9 rounded-full tms-gradient flex items-center justify-center text-white text-sm font-bold flex-shrink-0">{initials}</div>
             <div className="min-w-0">
-              <div className="truncate text-sm font-medium" style={{ fontFamily:'var(--font-display)',color:'var(--ink)' }}>{user.name}</div>
+              <div className="truncate text-sm font-medium" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--ink)' }}>{user.name}</div>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span style={{ color:'#fbbf24',fontSize:'11px' }}>🛡</span>
                 <span style={{ color:'#fbbf24',fontSize:'11px',fontWeight:600 }}>{user.role==='super_admin'?'Super Admin':'Admin'}</span>

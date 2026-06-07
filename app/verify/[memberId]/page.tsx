@@ -27,7 +27,7 @@ export default async function VerifyPage({ params }: { params: { memberId: strin
         {/* En-tête */}
         <div className="text-center mb-7">
           <div className="w-14 h-14 rounded-2xl tms-gradient flex items-center justify-center text-white font-bold text-lg mx-auto mb-4 shadow-2xl"
-            style={{ fontFamily:'var(--font-display)' }} aria-hidden="true">TMS</div>
+            style={{ fontFamily:'var(--font-sora),system-ui,sans-serif' }} aria-hidden="true">TMS</div>
           <div className="glass-sm rounded-full px-4 py-1.5 inline-flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full" style={{ background:'#22c55e' }} aria-hidden="true"/>
             <span style={{ color:'var(--ink-muted)', fontSize:'11px' }}>Vérification officielle · membre.tms.sn</span>
@@ -43,7 +43,7 @@ export default async function VerifyPage({ params }: { params: { memberId: strin
             <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0 ${ok?'bg-green-100':'bg-red-100'}`}
               aria-hidden="true">{ok?'✅':'❌'}</div>
             <div>
-              <div className="font-bold text-lg" style={{ fontFamily:'var(--font-display)',letterSpacing:'-0.015em',color:ok?'#14532d':'#7f1d1d' }}>
+              <div className="font-bold text-lg" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',letterSpacing:'-0.015em',color:ok?'#14532d':'#7f1d1d' }}>
                 {ok?'Carte valide':!member?'Carte invalide':'Carte expirée'}
               </div>
               <div style={{ fontSize:'13px',color:ok?'#16a34a':'#dc2626',marginTop:'2px' }}>
@@ -60,7 +60,7 @@ export default async function VerifyPage({ params }: { params: { memberId: strin
                   {member.name.split(' ').map((n:string)=>n[0]).slice(0,2).join('')}
                 </div>
                 <div>
-                  <div className="font-bold text-xl" style={{ fontFamily:'var(--font-display)',letterSpacing:'-0.02em',color:'var(--light-text)' }}>{member.name}</div>
+                  <div className="font-bold text-xl" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',letterSpacing:'-0.02em',color:'var(--light-text)' }}>{member.name}</div>
                   <div style={{ color:'var(--light-muted)',fontSize:'13px',marginTop:'2px' }}>Membre Touba Mbacké Santé</div>
                   <div className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${ok?'badge-active':'badge-expired'}`}>
                     {ok?'✓ Adhésion active':'✗ Adhésion non valide'}
@@ -79,7 +79,7 @@ export default async function VerifyPage({ params }: { params: { memberId: strin
                     <span className="text-xl flex-shrink-0" aria-hidden="true">{icon}</span>
                     <div className="flex-1">
                       <div style={{ fontSize:'11px',color:'var(--light-muted)',fontWeight:500,marginBottom:'2px' }}>{label}</div>
-                      <div style={{ fontSize:'14px',fontWeight:600,color:warn?'#DC2626':'var(--light-text)',fontFamily:mono?'var(--font-mono)':undefined }}>{val}</div>
+                      <div style={{ fontSize:'14px',fontWeight:600,color:warn?'#DC2626':'var(--light-text)',fontFamily:mono?'monospace':undefined }}>{val}</div>
                     </div>
                     {warn && <span style={{ fontSize:'11px',color:'#DC2626',fontWeight:600,flexShrink:0 }}>Expirée</span>}
                   </div>
@@ -95,9 +95,9 @@ export default async function VerifyPage({ params }: { params: { memberId: strin
           ) : (
             <div className="p-12 text-center">
               <div className="text-5xl mb-4" aria-hidden="true">🔍</div>
-              <div className="font-bold mb-2" style={{ fontFamily:'var(--font-display)',color:'var(--light-text)' }}>Identifiant introuvable</div>
+              <div className="font-bold mb-2" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--light-text)' }}>Identifiant introuvable</div>
               <p style={{ color:'var(--light-muted)',fontSize:'14px',lineHeight:1.6 }}>
-                Aucun membre avec l'identifiant <code style={{ fontFamily:'var(--font-mono)',fontSize:'12px' }}>{params.memberId}</code> dans notre registre.
+                Aucun membre avec l'identifiant <code style={{ fontFamily:'monospace',fontSize:'12px' }}>{params.memberId}</code> dans notre registre.
               </p>
             </div>
           )}

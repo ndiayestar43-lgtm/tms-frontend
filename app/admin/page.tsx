@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { useAdmin } from '../../hooks';
-import { AdminStats } from '../../types';
+import { useAdmin } from '@/hooks';
+import { AdminStats } from '@/types';
 
 const MONTHS = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Aoû','Sep','Oct','Nov','Déc'];
 const fmtAmt = (n:number) => n>=1_000_000?`${(n/1_000_000).toFixed(2)} M FCFA`:`${n.toLocaleString('fr-FR')} FCFA`;
@@ -26,7 +26,7 @@ export default function AdminDashboard() {
       {/* En-tête (cursor : editorial, tight spacing) */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>
+          <h1 style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>
             Tableau de bord
           </h1>
           <p style={{ color:'var(--light-muted)',fontSize:'14px',marginTop:'4px' }}>Vue d'ensemble — Touba Mbacké Santé</p>
@@ -51,7 +51,7 @@ export default function AdminDashboard() {
             {loading || !val ? (
               <div className="skeleton h-8 w-28 rounded-lg mb-1.5"/>
             ) : (
-              <div className="font-bold text-2xl mb-1" style={{ fontFamily:'var(--font-display)',letterSpacing:'-0.02em',color:'var(--light-text)' }}>{val}</div>
+              <div className="font-bold text-2xl mb-1" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',letterSpacing:'-0.02em',color:'var(--light-text)' }}>{val}</div>
             )}
             <div style={{ fontSize:'12px',color:'var(--light-muted)' }}>{sub}</div>
           </div>
@@ -69,7 +69,7 @@ export default function AdminDashboard() {
           <div key={label} className="rounded-xl px-4 py-3.5 flex items-center justify-between"
             style={{ background:'var(--light-card)',border:'1px solid var(--light-border)' }}>
             <span style={{ fontSize:'12px',color:'var(--light-muted)',fontWeight:500 }}>{label}</span>
-            {loading ? <div className="skeleton h-6 w-10 rounded"/> : <span className="font-bold text-xl" style={{ fontFamily:'var(--font-display)',letterSpacing:'-0.02em',color:c }}>{v??'—'}</span>}
+            {loading ? <div className="skeleton h-6 w-10 rounded"/> : <span className="font-bold text-xl" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',letterSpacing:'-0.02em',color:c }}>{v??'—'}</span>}
           </div>
         ))}
       </div>
@@ -78,7 +78,7 @@ export default function AdminDashboard() {
       <div className="grid lg:grid-cols-5 gap-5">
         {/* Revenus */}
         <div className="lg:col-span-3 card p-6">
-          <h2 className="font-bold mb-5" style={{ fontFamily:'var(--font-display)',fontSize:'15px',color:'var(--light-text)' }}>
+          <h2 className="font-bold mb-5" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'15px',color:'var(--light-text)' }}>
             Revenus — 6 derniers mois
           </h2>
           {loading ? (
@@ -111,7 +111,7 @@ export default function AdminDashboard() {
 
         {/* Répartition membres */}
         <div className="lg:col-span-2 card p-6">
-          <h2 className="font-bold mb-5" style={{ fontFamily:'var(--font-display)',fontSize:'15px',color:'var(--light-text)' }}>
+          <h2 className="font-bold mb-5" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'15px',color:'var(--light-text)' }}>
             Répartition
           </h2>
           {loading ? (
@@ -141,7 +141,7 @@ export default function AdminDashboard() {
               })}
               <div className="pt-4 mt-2 flex items-center justify-between" style={{ borderTop:'1px solid var(--light-border)' }}>
                 <span style={{ fontSize:'13px',color:'var(--light-muted)' }}>Total membres</span>
-                <span style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>{stats.members.total}</span>
+                <span style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>{stats.members.total}</span>
               </div>
             </div>
           ) : null}

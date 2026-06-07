@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useAuth } from '../../../hooks';
+import { useAuth } from '@/hooks';
 
 const schema = z.object({
   name:     z.string().min(2,'Au moins 2 caractères').max(100).trim(),
@@ -54,14 +54,14 @@ export default function RegisterPage() {
 
         <div className="relative z-10 flex flex-col justify-center flex-1 p-12">
           <div className="flex items-center gap-3 mb-12">
-            <div className="w-10 h-10 rounded-xl tms-gradient flex items-center justify-center text-white font-bold shadow-xl" style={{ fontFamily:'var(--font-display)' }}>TMS</div>
+            <div className="w-10 h-10 rounded-xl tms-gradient flex items-center justify-center text-white font-bold shadow-xl" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif' }}>TMS</div>
             <div>
-              <div style={{ fontFamily:'var(--font-display)', color:'var(--ink)', fontSize:'15px', fontWeight:600 }}>TMS Connect</div>
+              <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif', color:'var(--ink)', fontSize:'15px', fontWeight:600 }}>TMS Connect</div>
               <div style={{ color:'var(--ink-faint)', fontSize:'11px' }}>membre.tms.sn</div>
             </div>
           </div>
 
-          <h1 className="mb-4" style={{ fontFamily:'var(--font-display)', fontSize:'clamp(1.75rem,3vw,2.4rem)', fontWeight:700, letterSpacing:'-0.03em', lineHeight:1.1, color:'var(--ink)' }}>
+          <h1 className="mb-4" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif', fontSize:'clamp(1.75rem,3vw,2.4rem)', fontWeight:700, letterSpacing:'-0.03em', lineHeight:1.1, color:'var(--ink)' }}>
             Rejoignez la communauté TMS
           </h1>
           <p className="mb-10" style={{ color:'var(--ink-muted)', fontSize:'15px', lineHeight:1.7, maxWidth:'320px' }}>
@@ -71,7 +71,7 @@ export default function RegisterPage() {
           {/* Carte prix (resend : glass panel) */}
           <div className="glass rounded-2xl p-6 mb-8">
             <div className="eyebrow mb-2">Cotisation annuelle</div>
-            <div className="mb-1" style={{ fontFamily:'var(--font-display)', fontSize:'2.5rem', fontWeight:700, letterSpacing:'-0.04em', color:'var(--ink)' }}>
+            <div className="mb-1" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif', fontSize:'2.5rem', fontWeight:700, letterSpacing:'-0.04em', color:'var(--ink)' }}>
               2 000<span style={{ fontSize:'1.1rem', fontWeight:500, marginLeft:'6px', color:'var(--ink-muted)' }}>FCFA</span>
             </div>
             <div style={{ color:'var(--ink-faint)', fontSize:'12px' }}>Valide 12 mois · Renouvelable</div>
@@ -103,13 +103,13 @@ export default function RegisterPage() {
 
           {/* Logo mobile */}
           <div className="lg:hidden flex items-center gap-3 mb-8">
-            <div className="w-9 h-9 rounded-xl tms-gradient flex items-center justify-center text-white font-bold text-sm shadow-lg" style={{ fontFamily:'var(--font-display)' }}>TMS</div>
-            <div style={{ fontFamily:'var(--font-display)', color:'var(--ink)', fontSize:'14px', fontWeight:600 }}>TMS Connect</div>
+            <div className="w-9 h-9 rounded-xl tms-gradient flex items-center justify-center text-white font-bold text-sm shadow-lg" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif' }}>TMS</div>
+            <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif', color:'var(--ink)', fontSize:'14px', fontWeight:600 }}>TMS Connect</div>
           </div>
 
           <div className="rounded-2xl p-8" style={{ background:'var(--light-card)', border:'1px solid var(--light-border)', boxShadow:'0 8px 40px rgba(0,0,0,0.12)' }}>
             <div className="mb-7">
-              <h2 className="mb-1.5" style={{ fontFamily:'var(--font-display)', fontSize:'1.65rem', fontWeight:700, letterSpacing:'-0.025em', color:'var(--light-text)' }}>Créer un compte</h2>
+              <h2 className="mb-1.5" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif', fontSize:'1.65rem', fontWeight:700, letterSpacing:'-0.025em', color:'var(--light-text)' }}>Créer un compte</h2>
               <p style={{ color:'var(--light-muted)', fontSize:'14px' }}>Remplissez le formulaire pour devenir membre</p>
             </div>
 

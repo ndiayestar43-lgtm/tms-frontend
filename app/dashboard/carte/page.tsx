@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { useAuthStore } from '../../../store';
-import { useMember } from '../../../hooks';
-import { Member } from '../../../types';
+import { useAuthStore } from '@/store';
+import { useMember } from '@/hooks';
+import { Member } from '@/types';
 
 const fmt = (d?:string) => d?new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}):'—';
 
@@ -28,7 +28,7 @@ export default function CartePage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6 animate-fade-up">
       <div>
-        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>Ma carte membre</h1>
+        <h1 style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>Ma carte membre</h1>
         <p style={{ color:'var(--light-muted)',fontSize:'14px',marginTop:'4px' }}>Téléchargez votre carte ou partagez le QR Code</p>
       </div>
 
@@ -46,20 +46,20 @@ export default function CartePage() {
               <div className="relative">
                 <div className="flex items-center justify-between mb-5">
                   <div>
-                    <div style={{ fontSize:'9px',letterSpacing:'0.15em',fontFamily:'var(--font-display)',color:'rgba(255,255,255,0.4)' }}>TOUBA MBACKÉ SANTÉ</div>
+                    <div style={{ fontSize:'9px',letterSpacing:'0.15em',fontFamily:'var(--font-sora),system-ui,sans-serif',color:'rgba(255,255,255,0.4)' }}>TOUBA MBACKÉ SANTÉ</div>
                     <div style={{ fontSize:'8px',letterSpacing:'0.1em',color:'rgba(255,255,255,0.22)',marginTop:'2px' }}>CARTE MEMBRE OFFICIELLE</div>
                   </div>
-                  <div className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold" style={{ background:'rgba(255,255,255,0.18)',fontFamily:'var(--font-display)' }}>TMS</div>
+                  <div className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold" style={{ background:'rgba(255,255,255,0.18)',fontFamily:'var(--font-sora),system-ui,sans-serif' }}>TMS</div>
                 </div>
                 <div className="h-px mb-5" style={{ background:'rgba(255,255,255,0.14)' }}/>
                 <div className="flex items-center gap-4">
                   {user?.photo
                     ? <img src={user.photo} alt={user.name} className="w-16 h-16 rounded-full object-cover border-2 border-white/30"/>
-                    : <div className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold flex-shrink-0" style={{ background:'rgba(255,255,255,0.18)',border:'2px solid rgba(255,255,255,0.28)',fontFamily:'var(--font-display)' }}>{initials}</div>
+                    : <div className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold flex-shrink-0" style={{ background:'rgba(255,255,255,0.18)',border:'2px solid rgba(255,255,255,0.28)',fontFamily:'var(--font-sora),system-ui,sans-serif' }}>{initials}</div>
                   }
                   <div className="flex-1 min-w-0">
-                    <div className="font-bold text-xl leading-tight" style={{ fontFamily:'var(--font-display)',letterSpacing:'-0.01em' }}>{user?.name}</div>
-                    <div style={{ color:'rgba(255,255,255,0.5)',fontSize:'11px',fontFamily:'var(--font-mono)',marginTop:'3px' }}>{member?.memberNumber||'—'}</div>
+                    <div className="font-bold text-xl leading-tight" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',letterSpacing:'-0.01em' }}>{user?.name}</div>
+                    <div style={{ color:'rgba(255,255,255,0.5)',fontSize:'11px',fontFamily:'monospace',marginTop:'3px' }}>{member?.memberNumber||'—'}</div>
                     <div className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold"
                       style={{ background:isActive?'rgba(34,197,94,0.25)':'rgba(239,68,68,0.25)',color:isActive?'#86efac':'#fca5a5' }}>
                       {isActive?'✓ ACTIF':'✗ INACTIF'}
@@ -112,7 +112,7 @@ export default function CartePage() {
         <div className="lg:col-span-2 space-y-5">
           {/* Informations */}
           <div className="card p-5">
-            <h2 className="font-bold mb-4 text-sm" style={{ fontFamily:'var(--font-display)',color:'var(--light-text)' }}>Détails de la carte</h2>
+            <h2 className="font-bold mb-4 text-sm" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--light-text)' }}>Détails de la carte</h2>
             {!fetched ? (
               <div className="space-y-3">{[1,2,3,4,5].map(i=><div key={i} className="skeleton h-5 rounded-lg"/>)}</div>
             ) : (
@@ -128,7 +128,7 @@ export default function CartePage() {
                 ].map(({ label, val, mono })=>(
                   <div key={label} className="flex justify-between items-center py-2.5" style={{ borderBottom:'1px solid var(--light-border)' }}>
                     <span style={{ fontSize:'12px',color:'var(--light-muted)',fontWeight:500 }}>{label}</span>
-                    <span style={{ fontSize:mono?'11px':'13px',fontWeight:600,color:'var(--light-text)',fontFamily:mono?'var(--font-mono)':undefined,maxWidth:'55%',textAlign:'right',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap' }}>
+                    <span style={{ fontSize:mono?'11px':'13px',fontWeight:600,color:'var(--light-text)',fontFamily:mono?'monospace':undefined,maxWidth:'55%',textAlign:'right',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap' }}>
                       {val||'—'}
                     </span>
                   </div>
@@ -139,7 +139,7 @@ export default function CartePage() {
 
           {/* Vérification publique */}
           <div className="card p-5">
-            <h2 className="font-bold mb-2 text-sm flex items-center gap-2" style={{ fontFamily:'var(--font-display)',color:'var(--light-text)' }}>
+            <h2 className="font-bold mb-2 text-sm flex items-center gap-2" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--light-text)' }}>
               <span aria-hidden="true">🛡</span> Vérification publique
             </h2>
             <p style={{ color:'var(--light-muted)',fontSize:'12px',marginBottom:'12px',lineHeight:1.6 }}>
@@ -147,7 +147,7 @@ export default function CartePage() {
             </p>
             <div className="rounded-xl p-3 mb-3" style={{ background:'var(--light-bg)',border:'1px solid var(--light-border)' }}>
               <div style={{ fontSize:'10px',color:'var(--light-muted)',fontWeight:500,marginBottom:'4px' }}>URL de vérification</div>
-              <div style={{ fontSize:'11px',fontFamily:'var(--font-mono)',color:'var(--tms-blue)',wordBreak:'break-all',lineHeight:1.5 }}>{verifyUrl}</div>
+              <div style={{ fontSize:'11px',fontFamily:'monospace',color:'var(--tms-blue)',wordBreak:'break-all',lineHeight:1.5 }}>{verifyUrl}</div>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button onClick={copy} className="btn-outline text-xs py-2 justify-center gap-1.5">

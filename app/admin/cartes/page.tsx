@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { useAdmin } from '../../hooks';
-import { Member, User } from '../../types';
-import api from '../../lib/axios';
+import { useAdmin } from '@/hooks';
+import { Member, User } from '@/types';
+import api from '@/lib/axios';
 
 interface PM extends Omit<Member,'user'> { user: User; }
 
@@ -53,7 +53,7 @@ export default function AdminCartesPage() {
       )}
 
       <div>
-        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>Cartes membres</h1>
+        <h1 style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>Cartes membres</h1>
         <p style={{ color:'var(--light-muted)',fontSize:'14px',marginTop:'4px' }}>Téléchargez ou régénérez les cartes des membres actifs</p>
       </div>
 
@@ -67,7 +67,7 @@ export default function AdminCartesPage() {
           <div key={label} className="stat-card flex items-center gap-4">
             <span style={{ fontSize:'28px' }} aria-hidden="true">{icon}</span>
             <div>
-              <div style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>{val}</div>
+              <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>{val}</div>
               <div style={{ fontSize:'12px',color:'var(--light-muted)' }}>{label}</div>
             </div>
           </div>
@@ -81,7 +81,7 @@ export default function AdminCartesPage() {
         ) : members.length===0 ? (
           <div className="p-16 flex flex-col items-center gap-3">
             <span style={{ fontSize:'48px' }} aria-hidden="true">🪪</span>
-            <div style={{ fontFamily:'var(--font-display)',fontWeight:600,color:'var(--light-text)' }}>Aucun membre actif</div>
+            <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontWeight:600,color:'var(--light-text)' }}>Aucun membre actif</div>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -113,7 +113,7 @@ export default function AdminCartesPage() {
                           </div>
                         </div>
                       </td>
-                      <td><span style={{ fontFamily:'var(--font-mono)',fontSize:'11px',color:'var(--light-muted)' }}>{m.memberNumber}</span></td>
+                      <td><span style={{ fontFamily:'monospace',fontSize:'11px',color:'var(--light-muted)' }}>{m.memberNumber}</span></td>
                       <td style={{ fontSize:'12px',color:'var(--light-muted)' }}>{fmt(m.issueDate)}</td>
                       <td>
                         <span style={{ fontSize:'12px',color:isExpired?'#DC2626':'var(--light-muted)',fontWeight:isExpired?600:400 }}>

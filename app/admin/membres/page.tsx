@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
-import { useAdmin } from '../../hooks';
-import { Member, User } from '../../types';
+import { useAdmin } from '@/hooks';
+import { Member, User } from '@/types';
 
 interface PM extends Omit<Member,'user'> { user: User; }
 
@@ -40,7 +40,7 @@ export default function AdminMembresPage() {
     <div className="max-w-6xl mx-auto space-y-5 animate-fade-up">
       <div className="flex items-center justify-between">
         <div>
-          <h1 style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>Membres</h1>
+          <h1 style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)' }}>Membres</h1>
           <p style={{ color:'var(--light-muted)',fontSize:'14px',marginTop:'4px' }}>{total} membre(s) au total</p>
         </div>
         <button className="btn-primary text-sm">
@@ -86,7 +86,7 @@ export default function AdminMembresPage() {
         ) : members.length===0 ? (
           <div className="p-16 flex flex-col items-center gap-3">
             <span style={{ fontSize:'48px' }}>🔍</span>
-            <div style={{ fontFamily:'var(--font-display)',fontWeight:600,color:'var(--light-text)' }}>Aucun membre</div>
+            <div style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontWeight:600,color:'var(--light-text)' }}>Aucun membre</div>
             <div style={{ color:'var(--light-muted)',fontSize:'14px' }}>Modifiez vos filtres ou ajoutez un membre</div>
           </div>
         ) : (
@@ -117,7 +117,7 @@ export default function AdminMembresPage() {
                         </div>
                       </div>
                     </td>
-                    <td><span style={{ fontFamily:'var(--font-mono)',fontSize:'11px',color:'var(--light-muted)' }}>{m.memberNumber}</span></td>
+                    <td><span style={{ fontFamily:'monospace',fontSize:'11px',color:'var(--light-muted)' }}>{m.memberNumber}</span></td>
                     <td style={{ fontSize:'13px',color:'var(--light-muted)' }}>{m.user.phone}</td>
                     <td style={{ fontSize:'12px',color:'var(--light-muted)' }}>{fmt(m.createdAt)}</td>
                     <td style={{ fontSize:'12px',color:'var(--light-muted)' }}>{fmt(m.expiryDate)}</td>
@@ -175,7 +175,7 @@ export default function AdminMembresPage() {
           role="dialog" aria-modal="true" aria-labelledby="confirm-title">
           <div className="bg-white rounded-2xl p-7 max-w-sm w-full shadow-2xl animate-scale-in">
             <div className="text-3xl mb-4 text-center">{confirm.type==='delete'?'🗑️':confirm.type==='suspend'?'⏸️':'▶️'}</div>
-            <h3 id="confirm-title" className="font-bold text-center mb-2" style={{ fontFamily:'var(--font-display)',color:'var(--light-text)',fontSize:'17px' }}>
+            <h3 id="confirm-title" className="font-bold text-center mb-2" style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--light-text)',fontSize:'17px' }}>
               {confirm.type==='delete'?'Supprimer ce membre':confirm.type==='suspend'?'Suspendre ce membre':'Réactiver ce membre'}
             </h3>
             <p className="text-center text-sm mb-6" style={{ color:'var(--light-muted)',lineHeight:1.6 }}>

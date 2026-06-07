@@ -1,6 +1,6 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { useAIChat } from '../../../hooks';
+import { useAIChat } from '@/hooks';
 
 const QUICK = [
   'Comment devenir membre TMS ?',
@@ -24,7 +24,7 @@ export default function AssistantPage() {
   return (
     <div className="max-w-2xl mx-auto flex flex-col animate-fade-up" style={{ height:'calc(100vh - 9rem)' }}>
       <div className="mb-5 flex-shrink-0">
-        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)',display:'flex',alignItems:'center',gap:'8px' }}>
+        <h1 style={{ fontFamily:'var(--font-sora),system-ui,sans-serif',fontSize:'1.5rem',fontWeight:700,letterSpacing:'-0.02em',color:'var(--light-text)',display:'flex',alignItems:'center',gap:'8px' }}>
           <span aria-hidden="true">🤖</span> Assistant TMS
         </h1>
         <p style={{ color:'var(--light-muted)',fontSize:'14px',marginTop:'4px' }}>Posez vos questions en français — disponible 24h/24</p>
@@ -79,7 +79,7 @@ export default function AssistantPage() {
               {QUICK.map(q=>(
                 <button key={q} onClick={()=>sendMessage(q)} disabled={loading}
                   className="text-xs px-3 py-1.5 rounded-full transition-all"
-                  style={{ background:'var(--light-bg)',border:'1px solid var(--light-border)',color:'var(--light-muted)',fontFamily:'var(--font-body)' }}
+                  style={{ background:'var(--light-bg)',border:'1px solid var(--light-border)',color:'var(--light-muted)',fontFamily:'var(--font-inter),system-ui,sans-serif' }}
                   onMouseEnter={e=>{ e.currentTarget.style.background=`${document.documentElement.style.getPropertyValue('--tms-blue-light')||'#EFF6FF'}`; e.currentTarget.style.color='var(--tms-blue)'; e.currentTarget.style.borderColor='rgba(11,78,162,0.3)'; }}
                   onMouseLeave={e=>{ e.currentTarget.style.background='var(--light-bg)'; e.currentTarget.style.color='var(--light-muted)'; e.currentTarget.style.borderColor='var(--light-border)'; }}>
                   {q}

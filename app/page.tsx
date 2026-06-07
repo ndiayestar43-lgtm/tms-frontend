@@ -9,9 +9,9 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto">
           <nav className="glass rounded-2xl px-5 py-3 flex items-center justify-between" role="navigation" aria-label="Navigation principale">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl tms-gradient flex items-center justify-center text-white font-bold text-xs shadow-lg" style={{fontFamily:'var(--font-display)'}}>TMS</div>
+              <div className="w-8 h-8 rounded-xl tms-gradient flex items-center justify-center text-white font-bold text-xs shadow-lg" style={{fontFamily:'var(--font-sora),system-ui,sans-serif'}}>TMS</div>
               <div>
-                <div className="text-white font-semibold text-sm leading-none" style={{fontFamily:'var(--font-display)'}}>TMS Connect</div>
+                <div className="text-white font-semibold text-sm leading-none" style={{fontFamily:'var(--font-sora),system-ui,sans-serif'}}>TMS Connect</div>
                 <div style={{color:'var(--ink-faint)',fontSize:'10px'}}>Touba Mbacké Santé</div>
               </div>
             </div>
@@ -75,7 +75,7 @@ export default function HomePage() {
                   {val:'100%',unit:'',label:'Sécurisé'},
                 ].map(s => (
                   <div key={s.label}>
-                    <div className="font-bold text-xl mb-0.5" style={{fontFamily:'var(--font-display)',color:'var(--ink)'}}>
+                    <div className="font-bold text-xl mb-0.5" style={{fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--ink)'}}>
                       {s.val} <span style={{color:'var(--ink-faint)',fontSize:'13px',fontWeight:400}}>{s.unit}</span>
                     </div>
                     <div className="text-xs" style={{color:'var(--ink-muted)'}}>{s.label}</div>
@@ -93,17 +93,17 @@ export default function HomePage() {
                 <div className="relative">
                   <div className="flex items-center justify-between mb-5">
                     <div>
-                      <div style={{color:'rgba(255,255,255,0.4)',fontSize:'9px',letterSpacing:'0.15em',fontFamily:'var(--font-display)'}}>TOUBA MBACKÉ SANTÉ</div>
+                      <div style={{color:'rgba(255,255,255,0.4)',fontSize:'9px',letterSpacing:'0.15em',fontFamily:'var(--font-sora),system-ui,sans-serif'}}>TOUBA MBACKÉ SANTÉ</div>
                       <div style={{color:'rgba(255,255,255,0.22)',fontSize:'8px',letterSpacing:'0.1em',marginTop:'2px'}}>CARTE MEMBRE OFFICIELLE</div>
                     </div>
-                    <div className="w-8 h-8 rounded-xl bg-white/[0.18] flex items-center justify-center text-xs font-bold" style={{fontFamily:'var(--font-display)'}}>TMS</div>
+                    <div className="w-8 h-8 rounded-xl bg-white/[0.18] flex items-center justify-center text-xs font-bold" style={{fontFamily:'var(--font-sora),system-ui,sans-serif'}}>TMS</div>
                   </div>
                   <div className="h-px bg-white/[0.14] mb-5"/>
                   <div className="flex items-center gap-4 mb-5">
                     <div className="w-14 h-14 rounded-full bg-white/[0.18] border-2 border-white/[0.3] flex items-center justify-center text-xl font-bold flex-shrink-0">SN</div>
                     <div>
-                      <div className="font-semibold text-base leading-tight" style={{fontFamily:'var(--font-display)'}}>Serigne Ndiaye</div>
-                      <div style={{color:'rgba(255,255,255,0.5)',fontSize:'11px',fontFamily:'var(--font-mono)',marginTop:'3px'}}>TMS-2026-000001</div>
+                      <div className="font-semibold text-base leading-tight" style={{fontFamily:'var(--font-sora),system-ui,sans-serif'}}>Serigne Ndiaye</div>
+                      <div style={{color:'rgba(255,255,255,0.5)',fontSize:'11px',fontFamily:'monospace',marginTop:'3px'}}>TMS-2026-000001</div>
                       <div className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold" style={{background:'rgba(34,197,94,0.25)',color:'#86efac'}}>✓ ACTIF</div>
                     </div>
                     {/* QR Code SVG inline */}
@@ -181,9 +181,9 @@ export default function HomePage() {
               <div key={i} className="flex flex-col items-center text-center group">
                 <div className={`w-[100px] h-[100px] rounded-3xl bg-gradient-to-br ${s.grad} flex flex-col items-center justify-center text-white mb-6 shadow-xl group-hover:-translate-y-2 transition-transform duration-300`} style={{transitionTimingFunction:'var(--ease-spring)'}}>
                   <span className="text-3xl mb-1">{s.emoji}</span>
-                  <span style={{fontSize:'10px',opacity:0.7,fontFamily:'var(--font-mono)'}}>{s.num}</span>
+                  <span style={{fontSize:'10px',opacity:0.7,fontFamily:'monospace'}}>{s.num}</span>
                 </div>
-                <h3 className="text-lg font-bold mb-2" style={{fontFamily:'var(--font-display)',color:'var(--light-text)'}}>{s.title}</h3>
+                <h3 className="text-lg font-bold mb-2" style={{fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--light-text)'}}>{s.title}</h3>
                 <p className="text-sm leading-relaxed" style={{color:'var(--light-muted)'}}>{s.desc}</p>
               </div>
             ))}
@@ -216,7 +216,7 @@ export default function HomePage() {
                   <span className="text-3xl">{f.emoji}</span>
                   <span className="glass-sm rounded-full px-2.5 py-1 text-xs font-semibold" style={{color:'var(--ink-muted)'}}>{f.tag}</span>
                 </div>
-                <h3 className="font-bold text-base mb-2" style={{fontFamily:'var(--font-display)',color:'var(--ink)'}}>{f.title}</h3>
+                <h3 className="font-bold text-base mb-2" style={{fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--ink)'}}>{f.title}</h3>
                 <p className="text-sm leading-relaxed" style={{color:'var(--ink-muted)'}}>{f.desc}</p>
               </div>
             ))}
@@ -229,7 +229,7 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">
             <div className="eyebrow mb-3">Accepté partout au Sénégal</div>
-            <h2 className="font-bold text-xl" style={{fontFamily:'var(--font-display)',color:'var(--ink)'}}>Tous les moyens de paiement</h2>
+            <h2 className="font-bold text-xl" style={{fontFamily:'var(--font-sora),system-ui,sans-serif',color:'var(--ink)'}}>Tous les moyens de paiement</h2>
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
             {[
@@ -254,7 +254,7 @@ export default function HomePage() {
         <div className="absolute top-1/3 left-1/4 w-64 h-64 rounded-full pointer-events-none" style={{background:'radial-gradient(circle,rgba(11,78,162,0.25) 0%,transparent 70%)'}}/>
         <div className="absolute bottom-1/3 right-1/4 w-64 h-64 rounded-full pointer-events-none" style={{background:'radial-gradient(circle,rgba(22,163,74,0.20) 0%,transparent 70%)'}}/>
         <div className="relative max-w-3xl mx-auto text-center">
-          <div className="w-16 h-16 rounded-2xl tms-gradient flex items-center justify-center text-white font-bold text-xl mx-auto mb-8 shadow-2xl glow-blue" style={{fontFamily:'var(--font-display)'}} aria-hidden="true">TMS</div>
+          <div className="w-16 h-16 rounded-2xl tms-gradient flex items-center justify-center text-white font-bold text-xl mx-auto mb-8 shadow-2xl glow-blue" style={{fontFamily:'var(--font-sora),system-ui,sans-serif'}} aria-hidden="true">TMS</div>
           <h2 className="text-display-lg mb-5" style={{color:'var(--ink)'}}>Rejoignez Touba Mbacké Santé</h2>
           <p className="text-lg mb-10" style={{color:'var(--ink-body)',maxWidth:'440px',margin:'0 auto 40px'}}>2 000 FCFA par an · Carte PDF officielle · Au cœur du service communautaire</p>
           <Link href="/auth/register" className="btn-white" style={{fontSize:'16px',padding:'15px 36px'}}>
@@ -274,9 +274,9 @@ export default function HomePage() {
       <footer className="py-10 px-4 sm:px-6" style={{background:'#040508',borderTop:`1px solid var(--hairline)`}}>
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl tms-gradient flex items-center justify-center text-white font-bold text-xs" style={{fontFamily:'var(--font-display)'}} aria-hidden="true">TMS</div>
+            <div className="w-8 h-8 rounded-xl tms-gradient flex items-center justify-center text-white font-bold text-xs" style={{fontFamily:'var(--font-sora),system-ui,sans-serif'}} aria-hidden="true">TMS</div>
             <div>
-              <div className="font-semibold text-sm" style={{fontFamily:'var(--font-display)',color:'rgba(255,255,255,0.6)'}}>Touba Mbacké Santé</div>
+              <div className="font-semibold text-sm" style={{fontFamily:'var(--font-sora),system-ui,sans-serif',color:'rgba(255,255,255,0.6)'}}>Touba Mbacké Santé</div>
               <div style={{fontSize:'11px',color:'rgba(255,255,255,0.25)'}}>Au cœur du service communautaire</div>
             </div>
           </div>
